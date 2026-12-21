@@ -47,7 +47,7 @@ button{
   background:var(--btn);color:var(--fg);font:inherit;font-size:15px;font-weight:600;
   -webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-appearance:none;appearance:none;
 }
-button:active{background:var(--btn-active)}
+button:active,button.press{background:var(--btn-active)}
 button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 textarea{
   display:block;flex:1;min-height:0;width:100%;resize:none;border:0;outline:0;border-radius:0;
@@ -65,7 +65,7 @@ body.bar-hidden #cnt{font-size:13px;color:var(--muted);opacity:.7}
 textarea::selection{background:var(--select)}
 textarea:focus-visible{box-shadow:inset 0 0 0 1px var(--edge)}
 #fs,#ts{min-width:0;min-height:32px;padding:0 10px;font-size:13px;font-weight:500;color:var(--muted)}
-body.bar-hidden header{position:fixed;top:max(6px,env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));min-height:0;padding:0;background:none;border:0;z-index:1}
+body.bar-hidden header{position:fixed;top:max(6px,env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));min-height:0;padding:0;background:none;border:0;z-index:4}
 body.bar-hidden header .mark,body.bar-hidden header>span{display:none}
 body.bar-hidden #exit{min-width:0;min-height:32px;padding:0 10px;font-size:13px;font-weight:500;color:var(--muted);opacity:.45}
 body.bar-hidden #exit:hover,body.bar-hidden #exit:focus-visible{opacity:1}
@@ -74,7 +74,7 @@ body.bar-hidden #fs:hover,body.bar-hidden #fs:focus-visible,body.bar-hidden #ts:
 </style>
 </head><body>
 <header>
-  <img class="mark" src="data:image/png;base64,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" alt="" width="28" height="28"><span>v43</span>
+  <img class="mark" src="data:image/png;base64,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" alt="" width="28" height="28"><span>v44</span>
   <div class="header-actions">
     <span id="cnt" aria-live="off">0자</span>
     <button id="fs" type="button" aria-label="전체 화면" title="전체화면 (Cmd/Alt+Enter)">전체화면</button>
@@ -154,7 +154,6 @@ function clearAll(quiet){
   updateCount();
   if(quiet!==true)editor.focus({preventScroll:true});
 }
-exit.addEventListener('click',clearAll);
 const fsBtn=document.getElementById('fs'),tsBtn=document.getElementById('ts');
 const root=document.documentElement;
 const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
@@ -185,13 +184,27 @@ function toggleFs(){
   }catch(e){hint();}
   editor.focus({preventScroll:true});
 }
-fsBtn.addEventListener('click',toggleFs);
 // Leaving fullscreen by Esc or a system gesture brings the header back as well.
 function onFsChange(){if(!fsEl()&&document.body.classList.contains('bar-hidden'))setMode(false);}
 document.addEventListener('fullscreenchange',onFsChange);document.addEventListener('webkitfullscreenchange',onFsChange);
-// Keep the textarea focused (and the iPad keyboard open) when tapping F5
-tsBtn.addEventListener('pointerdown',e=>e.preventDefault());
-tsBtn.addEventListener('click',insertTimestamp);
+// Header buttons: never take focus from the textarea (the iPad keyboard stays open, so the layout does not jump and cancel the tap).
+// Touch fires on touchend; mouse/keyboard use click. A guard prevents double firing.
+function act(btn,fn){
+  let lastTouch=0;
+  btn.addEventListener('mousedown',e=>e.preventDefault());
+  btn.addEventListener('touchstart',e=>{e.preventDefault();btn.classList.add('press');},{passive:false});
+  btn.addEventListener('touchcancel',()=>btn.classList.remove('press'));
+  btn.addEventListener('touchend',e=>{
+    e.preventDefault();btn.classList.remove('press');
+    const t=e.changedTouches&&e.changedTouches[0],r=btn.getBoundingClientRect();
+    if(t&&(t.clientX<r.left-12||t.clientX>r.right+12||t.clientY<r.top-12||t.clientY>r.bottom+12))return;
+    lastTouch=Date.now();fn();
+  },{passive:false});
+  btn.addEventListener('click',()=>{if(Date.now()-lastTouch<800)return;fn();});
+}
+act(exit,()=>clearAll());
+act(fsBtn,toggleFs);
+act(tsBtn,insertTimestamp);
 document.addEventListener('keydown',event=>{
   // Cmd/Alt (or Option) + key, no Ctrl/Shift
   const cmdAlt=(event.metaKey||event.altKey)&&!(event.metaKey&&event.altKey)&&!event.ctrlKey&&!event.shiftKey;
